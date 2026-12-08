@@ -1,4 +1,4 @@
-[package]
+﻿[package]
 name = "folder-pay"
 version = "0.1.0"
 edition = "2021"
@@ -13,4 +13,4 @@ soroban-sdk = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
-indexer-contract = { path = "../.." }
+grace-contract = { path = "../.." }

@@ -1,4 +1,4 @@
-use indexer_contract::{FolderContract, FolderContractClient, TemplatePrice};
+﻿use grace_contract::{FolderContract, FolderContractClient, TemplatePrice};
 use ledger_keys::{ledger_key, ledger_key_base64, Entry};
 use soroban_sdk::testutils::Address as _;
 use soroban_sdk::xdr::{LedgerKey, Limits, ReadXdr};

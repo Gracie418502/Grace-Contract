@@ -1,6 +1,6 @@
-{
+﻿{
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/D-Indexer/Indexer-Contract/deployments/schema.json",
+  "$id": "https://github.com/D-Indexer/Grace-Contract/deployments/schema.json",
   "title": "Folder contract deployment record",
   "description": "Written by scripts/deploy.sh to deployments/<network>.json.",
   "type": "object",

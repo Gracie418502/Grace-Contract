@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # deploy.sh — build, deploy, initialize and seed the Folder contract.
 #
 # Usage: ./scripts/deploy.sh [testnet|mainnet] [--resume|--fresh] [--build-only|--submit FILE]
@@ -83,7 +83,7 @@ IDENTITY="${STELLAR_IDENTITY:-folder-deployer}"
 ADMIN_IDENTITY="${ADMIN_IDENTITY:-$IDENTITY}"
 RPC_URL="${STELLAR_RPC_URL:-$DEFAULT_RPC_URL}"
 MANIFEST="${TEMPLATES_MANIFEST-templates/manifest.json}"
-WASM="target/stellar/indexer_contract.wasm"
+WASM="target/stellar/grace_contract.wasm"
 OUT="deployments/$NETWORK.json"
 STATE_DIR="deploy-out/$NETWORK"
 STATE="$STATE_DIR/state.json"

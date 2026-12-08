@@ -1,4 +1,4 @@
-name: Soroban Contract CI
+﻿name: Soroban Contract CI
 
 on:
   pull_request:
@@ -136,10 +136,10 @@ jobs:
 
       - name: Assert and report build metadata
         run: |
-          META="$(stellar contract info meta --wasm target/stellar/indexer_contract.wasm)"
+          META="$(stellar contract info meta --wasm target/stellar/grace_contract.wasm)"
           echo "$META"
           echo "$META" | grep -Fq "source_repo"
-          echo "$META" | grep -Fq "github:D-Indexer/Indexer-Contract"
+          echo "$META" | grep -Fq "github:D-Indexer/Grace-Contract"
           {
             echo "### Contract build metadata"
             echo '```text'
@@ -152,7 +152,7 @@ jobs:
 
       - name: Report wasm hash
         run: |
-          HASH="$(sha256sum target/stellar/indexer_contract.wasm | cut -d' ' -f1)"
+          HASH="$(sha256sum target/stellar/grace_contract.wasm | cut -d' ' -f1)"
           DEPLOYED="$(jq -r .wasm_hash deployments/testnet.json)"
           {
             echo "### Optimized wasm"
@@ -168,8 +168,8 @@ jobs:
       - name: Upload wasm artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: indexer_contract-wasm
-          path: target/stellar/indexer_contract.wasm
+          name: grace_contract-wasm
+          path: target/stellar/grace_contract.wasm
           if-no-files-found: error
 
   docker-build:
@@ -185,14 +185,14 @@ jobs:
 
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
-          name: indexer_contract-wasm
+          name: grace_contract-wasm
           path: native
 
       - name: make docker-build and compare hashes
         run: |
           make docker-build
-          NATIVE="$(sha256sum native/indexer_contract.wasm | cut -d' ' -f1)"
-          DOCKER="$(sha256sum target/docker/indexer_contract.wasm | cut -d' ' -f1)"
+          NATIVE="$(sha256sum native/grace_contract.wasm | cut -d' ' -f1)"
+          DOCKER="$(sha256sum target/docker/grace_contract.wasm | cut -d' ' -f1)"
           echo "native: $NATIVE"; echo "docker: $DOCKER"
           [[ "$NATIVE" == "$DOCKER" ]]
 

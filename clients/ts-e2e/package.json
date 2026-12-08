@@ -1,9 +1,9 @@
-{
-  "name": "indexer-contract-ts-e2e",
+﻿{
+  "name": "grace-contract-ts-e2e",
   "private": true,
   "type": "module",
   "scripts": {
-    "bindings": "stellar contract bindings typescript --wasm ../../target/stellar/indexer_contract.wasm --output-dir bindings --overwrite && cd bindings && npm install --no-audit --no-fund && npm run build",
+    "bindings": "stellar contract bindings typescript --wasm ../../target/stellar/grace_contract.wasm --output-dir bindings --overwrite && cd bindings && npm install --no-audit --no-fund && npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

@@ -1,11 +1,11 @@
-#![cfg(test)]
+﻿#![cfg(test)]
 extern crate std;
 
 use soroban_sdk::{
     testutils::Address as _, token, Address, Env, String,
 };
 
-use indexer_contract::{FolderContract, FolderContractClient};
+use grace_contract::{FolderContract, FolderContractClient};
 
 use crate::{FolderPay, FolderPayClient, FolderPayError};
 

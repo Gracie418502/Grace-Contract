@@ -1,4 +1,4 @@
-//! Fuzz target: arbitrary bytes into every input validator.
+﻿//! Fuzz target: arbitrary bytes into every input validator.
 //!
 //! Invariants: no panic, and a validator that accepts a value must also accept
 //! it when it is re-validated (determinism / idempotence).
@@ -7,7 +7,7 @@
 use libfuzzer_sys::fuzz_target;
 use soroban_sdk::{Bytes, Env, String};
 
-use indexer_contract::validation::{
+use grace_contract::validation::{
     require_valid_folder_name, require_valid_ipfs_cid, require_valid_metadata_uri,
     require_valid_template_id,
 };

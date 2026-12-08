@@ -1,4 +1,4 @@
-//! Fuzz target: arbitrary structured operations against a testutils `Env`.
+﻿//! Fuzz target: arbitrary structured operations against a testutils `Env`.
 //!
 //! Invariants: no unexpected panic, and the contract state stays consistent
 //! (one folder per owner, one owner per folder, one portfolio per owner).
@@ -7,7 +7,7 @@
 use libfuzzer_sys::fuzz_target;
 use soroban_sdk::{testutils::Address as _, Address, Env, String};
 
-use indexer_contract::{FolderContract, FolderContractClient};
+use grace_contract::{FolderContract, FolderContractClient};
 
 const FOLDER_NAMES: [&str; 4] = ["alice.folder", "bob.folder", "carol.folder", "dave.folder"];
 const CIDS: [&str; 2] = [

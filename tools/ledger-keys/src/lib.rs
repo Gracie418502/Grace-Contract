@@ -1,7 +1,7 @@
-//! Builds the XDR `LedgerKey` for each contract storage entry, so the backend
+﻿//! Builds the XDR `LedgerKey` for each contract storage entry, so the backend
 //! can read storage directly with RPC `getLedgerEntries`.
 
-use indexer_contract::DataKey;
+use grace_contract::DataKey;
 use soroban_sdk::xdr::{
     ContractDataDurability, LedgerKey, LedgerKeyContractData, Limits, ScAddress, ScVal, WriteXdr,
 };

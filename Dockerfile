@@ -1,4 +1,4 @@
-# syntax=docker/dockerfile:1
+﻿# syntax=docker/dockerfile:1
 # Reproducible build and dev environment (#239).
 #
 #   make docker-build   builds the optimized wasm in the `build` stage and
@@ -46,7 +46,7 @@ COPY --chown=builder . .
 # Fixed source paths so any path that reaches the wasm is host-independent.
 ENV RUSTFLAGS="--remap-path-prefix=/home/builder/.cargo=/cargo --remap-path-prefix=/workspace=/build"
 RUN stellar contract build --locked --optimize --out-dir target/stellar \
- && sha256sum target/stellar/indexer_contract.wasm
+ && sha256sum target/stellar/grace_contract.wasm
 
 FROM scratch AS artifact
-COPY --from=build /workspace/target/stellar/indexer_contract.wasm /
+COPY --from=build /workspace/target/stellar/grace_contract.wasm /

@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 set -Eeuo pipefail
 
 NETWORK="${1:-testnet}"
@@ -53,7 +53,7 @@ WORKTREE_RUSTC="$(cd "$WORKTREE" && rustc --version)"
 python3 "$ROOT/scripts/verify_deployment.py" check-toolchain \
   "$DEPLOYMENT" "$WORKTREE_RUSTC" "$STELLAR_VERSION"
 (cd "$WORKTREE" && make -s build-optimized)
-BUILT_HASH="$(sha256sum "$WORKTREE/target/stellar/indexer_contract.wasm" | cut -d' ' -f1)"
+BUILT_HASH="$(sha256sum "$WORKTREE/target/stellar/grace_contract.wasm" | cut -d' ' -f1)"
 
 python3 "$ROOT/scripts/verify_deployment.py" compare-hash "$EXPECTED_HASH" "$ON_CHAIN_HASH"
 python3 "$ROOT/scripts/verify_deployment.py" compare-hash "$EXPECTED_HASH" "$BUILT_HASH"

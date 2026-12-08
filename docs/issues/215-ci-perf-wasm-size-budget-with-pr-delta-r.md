@@ -1,6 +1,6 @@
-# Issue #215: ci(perf): wasm size budget with PR delta report
+﻿# Issue #215: ci(perf): wasm size budget with PR delta report
 
-<https://github.com/D-Indexer/Indexer-Contract/issues/215>
+<https://github.com/D-Indexer/Grace-Contract/issues/215>
 
 ## Status
 

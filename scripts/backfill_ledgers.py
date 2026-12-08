@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Look up the ledgers of deployment transactions.
 
 Usage:
@@ -29,7 +29,7 @@ TX_STEPS = ("upload_wasm", "deploy", "initialize")
 def _request(url, body=None):
     data = None if body is None else json.dumps(body).encode()
     req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json",
-                                                       "User-Agent": "indexer-contract-deploy"})
+                                                       "User-Agent": "grace-contract-deploy"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.load(resp)
 

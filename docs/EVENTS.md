@@ -1,4 +1,4 @@
-# Contract Events
+﻿# Contract Events
 
 Events are typed Soroban `#[contractevent]` structs in [`src/events.rs`](../src/events.rs). The
 backend indexer (`Indexer-Backend`) depends on this file. Update it in the same PR as any change
@@ -148,6 +148,6 @@ the positional vec described above.
 
 ## Known limitations
 
-- Events carry no schema version field ([#137](https://github.com/D-Indexer/Indexer-Contract/issues/137)).
+- Events carry no schema version field ([#137](https://github.com/D-Indexer/Grace-Contract/issues/137)).
 - `owner` is in data rather than topics, so RPC topic filters can't select one owner's events.
   Filter by contract ID and route on `topics[0]` instead.

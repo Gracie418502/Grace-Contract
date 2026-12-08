@@ -1,5 +1,5 @@
-{
-  "name": "indexer-contract",
+﻿{
+  "name": "grace-contract",
   "build": {
     "dockerfile": "../Dockerfile",
     "context": "..",

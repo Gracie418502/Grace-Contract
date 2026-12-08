@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # sdk-compat.sh — compatibility report for a soroban-sdk (or toolchain) bump.
 #
 # Compares a base git ref (before the bump) with the working tree (after it):
@@ -31,7 +31,7 @@ collect() {
     grep -m1 '^soroban-sdk' Cargo.toml >"$out/sdk.txt"
     # soroban-sdk >= 26 refuses plain `cargo build` for wasm; use the CLI.
     if command -v stellar >/dev/null; then
-      local wasm=target/compat/indexer_contract.wasm
+      local wasm=target/compat/grace_contract.wasm
       stellar contract build --locked --out-dir target/compat >/dev/null
       stat -c %s "$wasm" >"$out/wasm_size.txt"
       stellar contract info interface --wasm "$wasm" >"$out/interface.txt"

@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Generate or verify events.schema.json from the contract's event specs.
 
 The event specs are the `#[contractevent]` structs in `src/events.rs`. This
@@ -58,7 +58,7 @@ def parse_events(source: str) -> list[dict]:
 def build_schema(source: str) -> dict:
     return {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
-        "$id": "https://github.com/D-Indexer/Indexer-Contract/events.schema.json",
+        "$id": "https://github.com/D-Indexer/Grace-Contract/events.schema.json",
         "title": "Indexer Contract events",
         "description": (
             "Machine-readable schema of the contract events emitted by src/events.rs. "

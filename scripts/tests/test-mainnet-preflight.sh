@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # Per-check tests for scripts/mainnet-preflight.sh with mocked Horizon, RPC,
 # contract reads and GitHub responses. No network access.
 # Usage: ./scripts/tests/test-mainnet-preflight.sh
@@ -81,7 +81,7 @@ expect PASS "is not an admin" check_no_admin_is_deployer
 # ── Wasm matches release ──────────────────────────────────────────────────────
 REL="https://api.github.com/repos/$GITHUB_REPO/releases/tags/$RELEASE_TAG"
 expect FAIL "no release found" check_wasm_matches_release
-MOCK_HTTP[$REL]="{\"tag_name\":\"v1.0.0\",\"assets\":[{\"name\":\"indexer_contract.wasm\",\"digest\":\"sha256:$HASH\"}]}"
+MOCK_HTTP[$REL]="{\"tag_name\":\"v1.0.0\",\"assets\":[{\"name\":\"grace_contract.wasm\",\"digest\":\"sha256:$HASH\"}]}"
 expect PASS "matches v1.0.0" check_wasm_matches_release
 MOCK_HTTP[$REL]="{\"tag_name\":\"v1.0.0\",\"assets\":[],\"body\":\"wasm hash: \`$HASH\`\"}"
 expect PASS "matches v1.0.0" check_wasm_matches_release

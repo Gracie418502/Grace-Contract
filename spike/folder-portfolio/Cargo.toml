@@ -1,4 +1,4 @@
-[package]
+﻿[package]
 name = "folder-portfolio"
 version = "0.1.0"
 edition = "2021"
@@ -15,4 +15,4 @@ soroban-sdk = { version = "=29.0.1", features = ["alloc"] }
 soroban-sdk = { version = "=29.0.1", features = ["testutils"] }
 folder-registry = { path = "../folder-registry" }
 folder-templates = { path = "../folder-templates" }
-indexer-contract = { path = "../.." }
+grace-contract = { path = "../.." }

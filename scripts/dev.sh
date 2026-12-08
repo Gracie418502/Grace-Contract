@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # dev.sh — one-command local environment with seeded data.
 #
 # Usage: ./scripts/dev.sh up|down|verify
@@ -25,7 +25,7 @@ RPC_URL="${STELLAR_RPC_URL:-http://localhost:8000/rpc}"
 PASSPHRASE="Standalone Network ; February 2017"
 NET_ARGS=(--network local --rpc-url "$RPC_URL" --network-passphrase "$PASSPHRASE")
 ADMIN="folder-dev-admin"
-WASM="target/stellar/indexer_contract.wasm"
+WASM="target/stellar/grace_contract.wasm"
 MANIFEST="templates/manifest.json"
 OUT="deployments/local.json"
 

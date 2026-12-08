@@ -1,4 +1,4 @@
-name: Release assets
+﻿name: Release assets
 
 on:
   release:
@@ -38,16 +38,16 @@ jobs:
 
       - name: Verify release metadata
         run: |
-          META="$(stellar contract info meta --wasm target/stellar/indexer_contract.wasm)"
+          META="$(stellar contract info meta --wasm target/stellar/grace_contract.wasm)"
           echo "$META"
           echo "$META" | grep -Fq "source_repo"
-          echo "$META" | grep -Fq "github:D-Indexer/Indexer-Contract"
-          sha256sum target/stellar/indexer_contract.wasm
+          echo "$META" | grep -Fq "github:D-Indexer/Grace-Contract"
+          sha256sum target/stellar/grace_contract.wasm
 
       - name: Upload release wasm
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" target/stellar/indexer_contract.wasm --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" target/stellar/grace_contract.wasm --clobber
 
       - name: Upload errors.json
         env:

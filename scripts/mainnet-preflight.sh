@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # mainnet-preflight.sh — machine-check the mainnet launch conditions.
 #
 # Usage: ./scripts/mainnet-preflight.sh [deployments/<network>.json]
@@ -12,7 +12,7 @@
 #   DEPLOYMENT       Deployment record (default: deployments/mainnet.json, or $1).
 #   HORIZON_URL      Horizon endpoint (default: the network's public Horizon).
 #   STELLAR_RPC_URL  RPC endpoint (default: rpc_url from the deployment record).
-#   GITHUB_REPO      owner/repo holding the release (default: D-Indexer/Indexer-Contract).
+#   GITHUB_REPO      owner/repo holding the release (default: D-Indexer/Grace-Contract).
 #   RELEASE_TAG      Release tag to compare against (default: the latest release).
 #   GITHUB_TOKEN     Optional token for GitHub API rate limits.
 #   IPFS_GATEWAYS    Space-separated gateway base URLs
@@ -22,7 +22,7 @@
 set -uo pipefail
 
 DEPLOYMENT="${DEPLOYMENT:-${1:-deployments/mainnet.json}}"
-GITHUB_REPO="${GITHUB_REPO:-D-Indexer/Indexer-Contract}"
+GITHUB_REPO="${GITHUB_REPO:-D-Indexer/Grace-Contract}"
 RELEASE_TAG="${RELEASE_TAG:-}"
 IPFS_GATEWAYS="${IPFS_GATEWAYS:-https://ipfs.io https://dweb.link}"
 MIN_TTL_LEDGERS="${MIN_TTL_LEDGERS:-518400}"

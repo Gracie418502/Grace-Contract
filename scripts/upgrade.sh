@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # upgrade.sh — upload a new wasm and upgrade an existing Folder contract.
 #
 # Usage: ./scripts/upgrade.sh <contract_id> [testnet|mainnet]
@@ -41,7 +41,7 @@ cd "$ROOT"
 IDENTITY="${STELLAR_IDENTITY:-folder-deployer}"
 ADMIN_IDENTITY="${ADMIN_IDENTITY:-$IDENTITY}"
 RPC_URL="${STELLAR_RPC_URL:-$DEFAULT_RPC_URL}"
-WASM="target/stellar/indexer_contract.wasm"
+WASM="target/stellar/grace_contract.wasm"
 NET_ARGS=(--network "$NETWORK" --rpc-url "$RPC_URL" --network-passphrase "$PASSPHRASE")
 
 die() { echo "upgrade.sh: $*" >&2; exit 1; }

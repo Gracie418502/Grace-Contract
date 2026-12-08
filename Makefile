@@ -1,9 +1,9 @@
-.PHONY: errors-json sdk-compat help fmt fmt-check cargo-check clippy test build-wasm build-optimized optimize-wasm wasm-hash script-check snapshot-list check clean docker-build
+﻿.PHONY: errors-json sdk-compat help fmt fmt-check cargo-check clippy test build-wasm build-optimized optimize-wasm wasm-hash script-check snapshot-list check clean docker-build
 
 STELLAR_CLI_VERSION ?= 28.1.0
 WASM_OUT_DIR := target/stellar
-OPTIMIZED_WASM := $(WASM_OUT_DIR)/indexer_contract.wasm
-DOCKER_WASM := target/docker/indexer_contract.wasm
+OPTIMIZED_WASM := $(WASM_OUT_DIR)/grace_contract.wasm
+DOCKER_WASM := target/docker/grace_contract.wasm
 
 help:
 	@echo "Available targets:"
@@ -47,12 +47,12 @@ test:
 build-wasm:
 	@command -v stellar >/dev/null || { echo "stellar CLI not found (expected $(STELLAR_CLI_VERSION))" >&2; exit 1; }
 	# SEP-0055 revision 0.4.1 (Updated 2025-03-12): deterministic source metadata.
-	stellar contract build --locked --meta source_repo=github:D-Indexer/Indexer-Contract --out-dir $(WASM_OUT_DIR)
+	stellar contract build --locked --meta source_repo=github:D-Indexer/Grace-Contract --out-dir $(WASM_OUT_DIR)
 
 build-optimized:
 	@command -v stellar >/dev/null || { echo "stellar CLI not found (expected $(STELLAR_CLI_VERSION))" >&2; exit 1; }
 	# SEP-0055 revision 0.4.1 (Updated 2025-03-12): deterministic source metadata.
-	stellar contract build --locked --optimize --meta source_repo=github:D-Indexer/Indexer-Contract --out-dir $(WASM_OUT_DIR)
+	stellar contract build --locked --optimize --meta source_repo=github:D-Indexer/Grace-Contract --out-dir $(WASM_OUT_DIR)
 	@sha256sum $(OPTIMIZED_WASM)
 
 # Kept for backwards compatibility with older docs.

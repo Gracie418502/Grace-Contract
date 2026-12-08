@@ -1,4 +1,4 @@
-# Security Notes
+﻿# Security Notes
 
 ## Authorization
 
@@ -29,9 +29,9 @@ Tests assert the exact signer for every write and check that writes fail when no
 
 - **Initialization front-running.** `initialize` is a separate transaction from deploy.
   `scripts/deploy.sh` checks `get_admins() == [admin]` afterwards and fails loudly if not; in that
-  case, discard the contract. A constructor-based fix is tracked in [#138](https://github.com/D-Indexer/Indexer-Contract/issues/138).
+  case, discard the contract. A constructor-based fix is tracked in [#138](https://github.com/D-Indexer/Grace-Contract/issues/138).
 - **Single-signature admins.** Any one admin can add or remove other admins. Use multisig accounts
-  as admins until two-step admin addition ([#140](https://github.com/D-Indexer/Indexer-Contract/issues/140)) or a threshold is implemented.
+  as admins until two-step admin addition ([#140](https://github.com/D-Indexer/Grace-Contract/issues/140)) or a threshold is implemented.
 - **Payment routing follows the owner key.** `resolve_payment` returns whatever address the
   Folder owner last set. Anyone who controls the owner key can redirect payments to themselves,
   so wallets should resolve right before paying and never cache the result. The payment address

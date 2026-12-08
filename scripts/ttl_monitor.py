@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+﻿#!/usr/bin/env python3
 """Report and extend TTLs of the contract's critical ledger entries.
 
 Reads `liveUntilLedgerSeq` for the contract instance, the wasm code entry,
@@ -114,7 +114,7 @@ def build_targets(deployment):
 
 def rpc_get_ledger_entries(rpc_url, keys):
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "getLedgerEntries", "params": {"keys": keys}}).encode()
-    req = urllib.request.Request(rpc_url, body, {"Content-Type": "application/json", "User-Agent": "indexer-contract-ttl-monitor"})
+    req = urllib.request.Request(rpc_url, body, {"Content-Type": "application/json", "User-Agent": "grace-contract-ttl-monitor"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         data = json.load(resp)
     if "error" in data:

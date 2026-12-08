@@ -1,6 +1,6 @@
-# Indexer-Contract
+﻿# Grace-Contract
 
-[![Soroban Contract CI](https://github.com/D-Indexer/Indexer-Contract/actions/workflows/contract-ci.yml/badge.svg)](https://github.com/D-Indexer/Indexer-Contract/actions/workflows/contract-ci.yml)
+[![Soroban Contract CI](https://github.com/D-Indexer/Grace-Contract/actions/workflows/contract-ci.yml/badge.svg)](https://github.com/D-Indexer/Grace-Contract/actions/workflows/contract-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The Soroban smart contract (Rust, `soroban-sdk` 29.0.1) behind **Folder**, a decentralized
@@ -38,18 +38,18 @@ update → verify, with tx links) is in [`docs/testnet-smoke-run.md`](docs/testn
 | Portfolio mint / update / read | ✅ | One portfolio per address |
 | `verify_portfolio` | 🟡 | Returns whether the address has a portfolio. It does not check the content behind the CID. |
 | Input validation (names, CIDs, URIs, IDs) | ✅ | Checks shape only, see [docs/VALIDATION.md](docs/VALIDATION.md) |
-| Admin management | 🟡 | Add/remove with a 10-admin cap and last-admin protection. Any single admin can act alone; no two-step transfer or threshold ([#140](https://github.com/D-Indexer/Indexer-Contract/issues/140)). |
-| Events for every state change | 🟡 | All writes emit events. There is no schema version field yet ([#137](https://github.com/D-Indexer/Indexer-Contract/issues/137)). |
+| Admin management | 🟡 | Add/remove with a 10-admin cap and last-admin protection. Any single admin can act alone; no two-step transfer or threshold ([#140](https://github.com/D-Indexer/Grace-Contract/issues/140)). |
+| Events for every state change | 🟡 | All writes emit events. There is no schema version field yet ([#137](https://github.com/D-Indexer/Grace-Contract/issues/137)). |
 | Storage TTL extension | ✅ | Instance and persistent entries extended to 120 days, see [docs/STORAGE.md](docs/STORAGE.md) |
 | Testnet deployment + smoke test | ✅ | Scripted, recorded, and re-runnable from CI |
 | CI (fmt, clippy, tests, optimized wasm) | ✅ | On every PR; the wasm is uploaded as an artifact |
-| Initialization in the deploy transaction (constructor) | ⬜ | `initialize` is a separate call; the deploy script verifies the admin afterwards ([#138](https://github.com/D-Indexer/Indexer-Contract/issues/138)) |
-| Template versioning / deprecation | ⬜ | Registered templates can't be changed or retired ([#139](https://github.com/D-Indexer/Indexer-Contract/issues/139)) |
-| Folder name release or transfer | ⬜ | Names are permanent ([#141](https://github.com/D-Indexer/Indexer-Contract/issues/141)) |
-| Portfolio transfer | ⬜ | Portfolios are bound to the minting address; this is not a transferable token standard ([#141](https://github.com/D-Indexer/Indexer-Contract/issues/141)) |
+| Initialization in the deploy transaction (constructor) | ⬜ | `initialize` is a separate call; the deploy script verifies the admin afterwards ([#138](https://github.com/D-Indexer/Grace-Contract/issues/138)) |
+| Template versioning / deprecation | ⬜ | Registered templates can't be changed or retired ([#139](https://github.com/D-Indexer/Grace-Contract/issues/139)) |
+| Folder name release or transfer | ⬜ | Names are permanent ([#141](https://github.com/D-Indexer/Grace-Contract/issues/141)) |
+| Portfolio transfer | ⬜ | Portfolios are bound to the minting address; this is not a transferable token standard ([#141](https://github.com/D-Indexer/Grace-Contract/issues/141)) |
 | Contract upgrade entry point | ⬜ | A new version means a new contract ID |
-| Fuzz / property tests | ⬜ | Validation is covered by example-based unit tests only ([#136](https://github.com/D-Indexer/Indexer-Contract/issues/136)) |
-| Mainnet deployment | ⬜ | See [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) and [#127](https://github.com/D-Indexer/Indexer-Contract/issues/127) |
+| Fuzz / property tests | ⬜ | Validation is covered by example-based unit tests only ([#136](https://github.com/D-Indexer/Grace-Contract/issues/136)) |
+| Mainnet deployment | ⬜ | See [docs/RELEASE_CHECKLIST.md](docs/RELEASE_CHECKLIST.md) and [#127](https://github.com/D-Indexer/Grace-Contract/issues/127) |
 
 ## Quick start
 
@@ -59,7 +59,7 @@ use), [Stellar CLI](https://github.com/stellar/stellar-cli/releases) 28.1.0, `jq
 
 ```bash
 # Build
-make build-optimized      # stellar contract build --optimize -> target/stellar/indexer_contract.wasm
+make build-optimized      # stellar contract build --optimize -> target/stellar/grace_contract.wasm
 make wasm-hash            # sha256 = the on-chain wasm hash
 
 # Test
@@ -98,20 +98,20 @@ Release WASMs embed SEP-0055 contract build metadata. This repository targets
 SEP-0055 revision `0.4.1` (updated 2025-03-12), and records the source repository as:
 
 ```text
-source_repo=github:D-Indexer/Indexer-Contract
+source_repo=github:D-Indexer/Grace-Contract
 ```
 
 Build and inspect it with a pinned Stellar CLI:
 
 ```bash
 make build-optimized
-stellar contract info meta --wasm target/stellar/indexer_contract.wasm
+stellar contract info meta --wasm target/stellar/grace_contract.wasm
 ```
 
 To verify a deployment, obtain the deployed WASM hash, download the exact WASM
 from the network, and compare SHA-256 hashes. Then inspect its `source_repo`
 entry and verify that the hash has a GitHub attestation from
-`https://github.com/D-Indexer/Indexer-Contract` for the commit identified in the
+`https://github.com/D-Indexer/Grace-Contract` for the commit identified in the
 attestation. This metadata contains no timestamp or local path, so rebuilding
 the same source and pinned toolchain should reproduce the WASM.
 
@@ -309,17 +309,17 @@ that changes `src/events.rs` must update it.
 
 CI (`.github/workflows/bindings.yml`) generates bindings with `stellar contract bindings typescript`
 from the optimized wasm on every PR, builds them, smoke-tests them, and uploads the `npm pack`
-tarball as the `indexer-contract-bindings-ts` artifact. Published releases attach the tarball as a
+tarball as the `grace-contract-bindings-ts` artifact. Published releases attach the tarball as a
 release asset. The default contract ID and network come from `deployments/testnet.json`.
 
 Consume it from the frontend or backend:
 
 ```sh
-npm install https://github.com/D-Indexer/Indexer-Contract/releases/download/<tag>/<tarball>.tgz
+npm install https://github.com/D-Indexer/Grace-Contract/releases/download/<tag>/<tarball>.tgz
 ```
 
 ```ts
-import { Client, networks } from "indexer-contract"; // package name as generated
+import { Client, networks } from "grace-contract"; // package name as generated
 const client = new Client({ ...networks.testnet, rpcUrl: "https://soroban-testnet.stellar.org" });
 ```
 

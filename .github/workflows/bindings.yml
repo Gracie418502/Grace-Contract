@@ -1,4 +1,4 @@
-name: TypeScript bindings
+﻿name: TypeScript bindings
 
 on:
   pull_request:
@@ -60,7 +60,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: indexer-contract-bindings-ts
+          name: grace-contract-bindings-ts
           path: bindings/ts/*.tgz
           if-no-files-found: error
 

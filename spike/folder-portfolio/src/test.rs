@@ -1,8 +1,8 @@
-extern crate std;
+﻿extern crate std;
 
 use folder_registry::{FolderRegistry, FolderRegistryClient};
 use folder_templates::{FolderTemplates, FolderTemplatesClient};
-use indexer_contract::{FolderContract, FolderContractClient};
+use grace_contract::{FolderContract, FolderContractClient};
 use soroban_sdk::{testutils::Address as _, Address, Env, String};
 
 use crate::{FolderPortfolio, FolderPortfolioClient, PortfolioError};
@@ -147,7 +147,7 @@ fn mint_cost_split_vs_monolith() {
     let (registry_id, wasm) = register_wasm_or(&env, "folder_registry", FolderRegistry);
     let (templates_id, _) = register_wasm_or(&env, "folder_templates", FolderTemplates);
     let (portfolio_id, _) = register_wasm_or(&env, "folder_portfolio", FolderPortfolio);
-    let (mono_id, _) = register_wasm_or(&env, "indexer_contract", FolderContract);
+    let (mono_id, _) = register_wasm_or(&env, "grace_contract", FolderContract);
 
     let templates = FolderTemplatesClient::new(&env, &templates_id);
     templates.initialize(&admin);

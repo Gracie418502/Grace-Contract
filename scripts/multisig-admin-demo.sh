@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # multisig-admin-demo.sh — 2-of-3 classic multisig admin flow on testnet.
 #
 # Creates three Friendbot-funded identities, turns the first one into a 2-of-3
@@ -22,7 +22,7 @@ RPC_URL="https://soroban-testnet.stellar.org"
 PASSPHRASE="Test SDF Network ; September 2015"
 NET_ARGS=(--network "$NETWORK" --rpc-url "$RPC_URL" --network-passphrase "$PASSPHRASE")
 EXPLORER="https://stellar.expert/explorer/$NETWORK"
-WASM="target/stellar/indexer_contract.wasm"
+WASM="target/stellar/grace_contract.wasm"
 MD="${MULTISIG_MARKDOWN:-0}"
 
 for cmd in stellar jq make sha256sum; do
